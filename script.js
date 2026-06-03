@@ -250,4 +250,18 @@ document.addEventListener('keydown', e => {
   resetTimer();
 })();
 
+/* ── SLIDESHOW HERO MOBILE ──────────────────────────────────── */
+(function() {
+  if (!window.matchMedia('(max-width: 1023px)').matches) return;
+  const bg1 = document.querySelector('.hero-mbg-1');
+  const bg2 = document.querySelector('.hero-mbg-2');
+  if (!bg1 || !bg2) return;
+  let active = 0;
+  setInterval(function() {
+    active = active === 0 ? 1 : 0;
+    bg1.style.opacity = active === 0 ? '1' : '0';
+    bg2.style.opacity = active === 1 ? '1' : '0';
+  }, 3000);
+})();
+
 /* ── MODAL WHATSAPP — definido inline no HTML (ver index.html) ── */

@@ -3,6 +3,40 @@
    Paleta: Espresso #3A2110 | Ouro #9B8246 | Creme #F5EDE3
    ============================================================ */
 
+/* ── HERO MOBILE BACKGROUNDS ────────────────────────────────── */
+.hero-mobile-bgs { display: none; }
+
+@media (max-width: 1023px) {
+  .hero { background-image: none !important; }
+
+  .hero-overlay { z-index: 1; }
+
+  .hero-mobile-bgs {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-mbg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: opacity 1s ease;
+  }
+
+  .hero-mbg-1 {
+    background-image: url('img/hero-mobile-1.jpeg');
+    opacity: 1;
+  }
+
+  .hero-mbg-2 {
+    background-image: url('img/hero-mobile-2.jpeg');
+    opacity: 0;
+  }
+}
+
 /* ── VARIÁVEIS ─────────────────────────────────────────────── */
 :root {
   --espresso:  #3A2110;
@@ -225,7 +259,7 @@ ul  { list-style: none; }
   align-items: center;
   justify-content: center;
   background:
-    url('img/background hero.jpeg') center / cover no-repeat;
+    url('img/hero-desktop.png') center / cover no-repeat;
   background-attachment: fixed;
 }
 
@@ -246,6 +280,7 @@ ul  { list-style: none; }
   text-align: center;
   padding: 0 24px;
   max-width: 700px;
+  margin-top: -80px;
 }
 
 .hero-logo-wrap {
@@ -267,6 +302,17 @@ ul  { list-style: none; }
   height: 160px;
   width: auto;
   filter: brightness(0) invert(1) drop-shadow(0 2px 16px rgba(0,0,0,.4));
+}
+
+.hero-torrefacao {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-style: normal;
+  color: var(--ouro-claro);
+  letter-spacing: .25em;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(0,0,0,.9), 0 0 20px rgba(0,0,0,.7);
 }
 
 .hero-sub {
@@ -811,7 +857,7 @@ ul  { list-style: none; }
   position: relative;
   background:
     linear-gradient(rgba(42,22,8,.88), rgba(42,22,8,.88)),
-    url('img/background fornecimento b2b.jpeg') center / cover no-repeat;
+    url('img/bg-hero-novo.jpg') center / cover no-repeat;
   background-attachment: fixed, fixed;
 }
 
@@ -1266,6 +1312,148 @@ ul  { list-style: none; }
 
   .produto-info { padding: 16px; }
   .contato-item { padding: 16px; gap: 14px; }
+}
+
+/* ── BOTÃO VITRINE — HEADER ─────────────────────────────────── */
+.nav-vitrine-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  background: var(--ouro);
+  color: var(--branco) !important;
+  font-family: var(--font-sans);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  border: 2px solid var(--ouro);
+  transition: background var(--trans), border-color var(--trans), transform var(--trans);
+}
+
+.nav-vitrine-btn::after { display: none !important; }
+
+.nav-vitrine-btn:hover {
+  background: var(--ouro-claro);
+  border-color: var(--ouro-claro);
+  transform: translateY(-1px);
+}
+
+/* ── BOTÃO VITRINE — HERO ────────────────────────────────────── */
+.btn-vitrine-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: rgba(155,130,70,.18);
+  color: var(--ouro-claro);
+  font-family: var(--font-sans);
+  font-size: .88rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  border: 2px solid var(--ouro);
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  transition: background var(--trans), color var(--trans), transform var(--trans), box-shadow var(--trans);
+}
+
+.btn-vitrine-hero:hover {
+  background: var(--ouro);
+  color: var(--branco);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(155,130,70,.4);
+}
+
+/* ── SEÇÃO VITRINE ───────────────────────────────────────────── */
+.vitrine-section {
+  position: relative;
+  text-align: center;
+  background:
+    linear-gradient(rgba(42,22,8,.92), rgba(42,22,8,.92)),
+    url('img/background nosso proposito.jpeg') center / cover no-repeat;
+  background-attachment: fixed, fixed;
+}
+
+.vitrine-content {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.vitrine-section .section-title { margin-bottom: 20px; }
+
+.vitrine-desc {
+  font-size: 1.08rem;
+  color: rgba(245,237,227,.82);
+  max-width: 600px;
+  margin: 0 auto 44px;
+  line-height: 1.8;
+}
+
+.vitrine-features {
+  display: flex;
+  gap: 36px;
+  justify-content: center;
+  margin-bottom: 52px;
+  flex-wrap: wrap;
+}
+
+.vitrine-feat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ouro-claro);
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.vitrine-feat i { font-size: 1.05rem; }
+
+.btn-vitrine-grande {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 48px;
+  background: var(--ouro);
+  color: var(--branco);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  border: 2px solid var(--ouro);
+  transition: background var(--trans), border-color var(--trans), transform var(--trans), box-shadow var(--trans);
+}
+
+.btn-vitrine-grande:hover {
+  background: var(--ouro-claro);
+  border-color: var(--ouro-claro);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 36px rgba(155,130,70,.45);
+}
+
+@media (max-width: 1023px) {
+  .vitrine-section { background-attachment: scroll, scroll; }
+  .vitrine-features { gap: 22px; }
+}
+
+@media (max-width: 600px) {
+  .btn-vitrine-hero {
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+  }
+  .vitrine-desc { font-size: 1rem; }
+  .vitrine-features { gap: 16px; }
+  .vitrine-feat { font-size: .78rem; }
+  .btn-vitrine-grande { padding: 15px 32px; font-size: .9rem; gap: 8px; }
 }
 
 /* ── BOTTOM SHEET WHATSAPP ──────────────────────────────────── */
